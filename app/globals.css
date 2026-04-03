@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:      #ffffff;
+  --surface: #f5f7f5;
+  --card:    #ffffff;
+  --border:  #e4e8e4;
+  --border2: #cdd5cd;
+  --accent:  #1acd33;
+  --accent2: #16b82c;
+  --text:    #111811;
+  --muted:   #9ca89c;
+  --dim:     #4a5e4a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: #f5f7f5; }
+::-webkit-scrollbar-thumb  { background: #cdd5cd; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca89c; }
+
+::selection { background: rgba(26,205,51,.2); color: #111; }
+
+@layer components {
+  .btn-primary {
+    @apply bg-bag-accent hover:bg-bag-accent2 text-white font-semibold px-5 py-2.5 rounded-lg
+           transition-all duration-150 text-sm active:scale-[.97] disabled:opacity-40
+           disabled:cursor-not-allowed select-none shadow-sm;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-bag-surface text-bag-dim hover:text-bag-text
+           font-medium px-5 py-2.5 rounded-lg transition-all duration-150 text-sm
+           border border-bag-border active:scale-[.97] select-none;
+  }
+  .btn-ghost {
+    @apply text-bag-muted hover:text-bag-text transition-colors duration-150 text-sm font-medium;
+  }
+  .card {
+    @apply bg-bag-card border border-bag-border rounded-xl overflow-hidden
+           transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:border-bag-accent/40 hover:-translate-y-0.5
+           hover:shadow-lg hover:shadow-black/10;
+  }
+  .input {
+    @apply bg-white border border-bag-border text-bag-text rounded-lg px-4 py-2.5
+           text-sm w-full focus:outline-none focus:border-bag-accent focus:ring-2
+           focus:ring-bag-accent/15 transition-all placeholder:text-bag-muted;
+  }
+  .label {
+    @apply block text-[11px] font-semibold text-bag-muted uppercase tracking-widest mb-2;
+  }
+  .badge {
+    @apply inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-md border;
+  }
+  .section-title {
+    @apply text-xs font-bold text-bag-muted uppercase tracking-widest;
+  }
+  .stat {
+    @apply flex items-center gap-1.5 text-xs text-bag-muted;
+  }
+}
+
+.upload-zone {
+  border: 2px dashed var(--border2);
+  border-radius: 12px;
+  transition: border-color .2s, background .2s;
+  cursor: pointer;
+}
+.upload-zone:hover, .upload-zone.drag {
+  border-color: var(--accent);
+  background: rgba(26,205,51,.04);
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f4f0 25%, #e4eae4 50%, #f0f4f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 8px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .25s ease-out; }
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.scale-in { animation: scaleIn .2s ease-out; }
